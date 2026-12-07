@@ -19,6 +19,14 @@ export default {
   async fetch(request) {
     const incomingUrl = new URL(request.url);
 
+    const oldProduct = incomingUrl.hostname.split(".")[0];
+    if (PRODUCTS.has(oldProduct) && incomingUrl.hostname === oldProduct + ".sivoril.com") {
+      const target = new URL("https://sivoril.com");
+      target.pathname = "/apps/" + oldProduct + (incomingUrl.pathname === "/" ? "" : incomingUrl.pathname);
+      target.search = incomingUrl.search;
+      return Response.redirect(target, 301);
+    }
+
     if (incomingUrl.hostname === "www.sivoril.com") {
       const canonicalUrl = new URL("https://sivoril.com");
       canonicalUrl.pathname = incomingUrl.pathname;

@@ -15,6 +15,14 @@
     {
       "pattern": "www.sivoril.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "become.sivoril.com/*",
+      "zone_name": "sivoril.com"
+    },
+    {
+      "pattern": "faro.sivoril.com/*",
+      "zone_name": "sivoril.com"
     }
   ],
   "workers_dev": false,
