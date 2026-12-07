@@ -1,1 +1,3 @@
+https://faro.sivoril.com/ https://sivoril.com/apps/faro 301
+https://faro.sivoril.com/* https://sivoril.com/apps/faro/:splat 301
 /support       https://sivoril.com/feedback.html   302
