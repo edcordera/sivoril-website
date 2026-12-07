@@ -1,8 +1,6 @@
 const UPSTREAM_ORIGIN = "https://asios-tech.pages.dev";
 const HTML_PATHS = new Set([
   "/index.html",
-  "/privacy.html",
-  "/terms.html",
   "/support.html",
   "/feedback.html",
 ]);
@@ -17,13 +15,18 @@ export default {
   async fetch(request) {
     const incomingUrl = new URL(request.url);
 
-    // Keep the legal links embedded in the current Become iOS build valid
-    // while moving canonical legal pages to the Become branded domain.
-    if (incomingUrl.pathname === "/privacy.html") {
-      return Response.redirect("https://become.asios.tech/privacy", 302);
+    if (incomingUrl.hostname === "www.sivoril.com") {
+      const canonicalUrl = new URL("https://sivoril.com");
+      canonicalUrl.pathname = incomingUrl.pathname;
+      canonicalUrl.search = incomingUrl.search;
+      return Response.redirect(canonicalUrl, 308);
     }
-    if (incomingUrl.pathname === "/terms.html") {
-      return Response.redirect("https://become.asios.tech/terms", 302);
+
+    if (incomingUrl.pathname === "/privacy.html" || incomingUrl.pathname === "/terms.html") {
+      const legalUrl = new URL("https://become.sivoril.com");
+      legalUrl.pathname = incomingUrl.pathname.slice(0, -5);
+      legalUrl.search = incomingUrl.search;
+      return Response.redirect(legalUrl, 302);
     }
 
     const upstreamUrl = new URL(UPSTREAM_ORIGIN);

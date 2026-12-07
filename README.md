@@ -1,58 +1,46 @@
-# ASIOS Websites
+# Sivoril Website
 
-Static public sites for ASIOS LLC and its applications.
+Public websites for Sivoril, the DBA of ASIOS LLC, and its apps.
 
-## Production Domains
+## Production domains
 
-| Domain | Site root | Hosting target |
+| Domain | Site root | Cloudflare target |
 | --- | --- | --- |
-| `asios.tech` | Repository root | Cloudflare Pages project `asios-tech`, served through Worker `asios-tech-router` |
-| `become.asios.tech` | `sites/become/` | Cloudflare Pages project `asios-become` |
-| `faro.asios.tech` | `sites/faro/` | Cloudflare Pages project `asios-faro` |
+| `sivoril.com` | Repository root | Worker `sivoril-router` → Pages `asios-tech` |
+| `www.sivoril.com` | Repository root | Worker redirect to `sivoril.com` |
+| `become.sivoril.com` | `sites/become/` | Pages `asios-become` |
+| `faro.sivoril.com` | `sites/faro/` | Pages `asios-faro` |
 
-The company site owns canonical portfolio legal and support pages at `https://asios.tech/privacy.html`, `https://asios.tech/terms.html`, and `https://asios.tech/support.html`. Product-site `/privacy`, `/terms`, and `/support` routes redirect to those documents using Cloudflare Pages `_redirects` rules.
+The company site serves `/privacy`, `/terms`, `/support.html`, and `/feedback.html`. The router sends the legacy `/privacy.html` and `/terms.html` paths to the Become legal pages. Each product site serves its own legal pages and uses its `_redirects` file for support links.
 
-## Layout
-
-```text
-index.html, privacy.html, terms.html, feedback.html  Company site
-sites/become/                                        Become product site
-sites/faro/                                          Faro product site
-```
-
-Every product directory is a standalone static deployment root. New products should follow the same structure: `sites/<product>/index.html`, local assets and styles, `_headers`, and `_redirects` to applicable legal pages.
+Namecheap is the registrar. Cloudflare manages DNS and TLS. The old `asios.tech` domain is parked, so existing links to it need to be updated at their source.
 
 ## Deploy
 
-Install dependencies and authenticate Wrangler once:
+Install the pinned dependencies with `npm ci` and check Wrangler access with `npm run cloudflare:whoami`.
+
+Deploy the company site from a clean bundle containing only public files.
 
 ```sh
-npm install
-npm run cloudflare:whoami
+(
+  bundle_dir=$(mktemp -d)
+  trap 'rm -r -- "$bundle_dir"' EXIT
+  cp index.html privacy.html terms.html support.html feedback.html "$bundle_dir/"
+  cp -R css assets "$bundle_dir/"
+  npx wrangler pages deploy "$bundle_dir" --project-name asios-tech --branch main
+)
 ```
 
-Deploy application sites independently:
+Deploy the router and product sites as needed.
 
 ```sh
-npm run deploy:asios:router
+npm run deploy:sivoril:router
 npm run deploy:become
 npm run deploy:faro
 ```
 
-The root company site is deployed to Cloudflare Pages project `asios-tech` from a clean bundle containing the root HTML files, `css/`, and `assets/`. The `asios-tech-router` Worker is routed on `asios.tech/*` and `www.asios.tech/*` and serves the Pages deployment while preserving existing `.html` legal/support URLs.
+## App and Apple Developer follow-up
 
-The associated Cloudflare Pages custom domains are:
-
-```text
-asios.tech        -> asios-tech-router -> asios-tech.pages.dev
-www.asios.tech    -> asios-tech-router -> asios-tech.pages.dev
-become.asios.tech -> asios-become.pages.dev
-faro.asios.tech   -> asios-faro.pages.dev
-```
-
-Cloudflare manages DNS and TLS for these domains. The previous GitHub Pages workflow is no longer the active production path for `asios.tech`.
-
-## Notes
-
-- These sites require no backend. Support contact is handled by email and legal content remains on the company site.
-- The legacy `.github/workflows/static.yml` and `CNAME` file remain in the repository but are not the live `asios.tech` deployment path while the Cloudflare Worker route is active.
+- [ ] In Become, update the in-app privacy, terms, and support links in the iOS settings and paywall and the Android secondary screens. Use `https://become.sivoril.com/privacy`, `https://become.sivoril.com/terms`, and `support@sivoril.com`. Review the same surfaces and third-party paywalls for Faro.
+- [ ] In App Store Connect, review each app's localized Support, Marketing, Privacy Policy, and Privacy Choices URLs and any links in the App Store description or review metadata. Update the checked-in metadata and Fastlane files in Become so a future sync preserves the changes.
+- [ ] For any app that uses Apple Associated Domains, update its Xcode entitlements and confirm the capability on the Apple Developer App ID. Serve `/.well-known/apple-app-site-association` directly on each associated hostname and test universal links on a device. Review Sign in with Apple web domains and return URLs if used. [Apple Associated Domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains)

@@ -1,6 +1,6 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "asios-tech-router",
+  "name": "sivoril-router",
   "main": "src/index.js",
   "compatibility_date": "2026-07-02",
   "observability": {
@@ -9,12 +9,14 @@
   },
   "routes": [
     {
-      "pattern": "asios.tech/*",
-      "zone_name": "asios.tech"
+      "pattern": "sivoril.com",
+      "custom_domain": true
     },
     {
-      "pattern": "www.asios.tech/*",
-      "zone_name": "asios.tech"
+      "pattern": "www.sivoril.com",
+      "custom_domain": true
     }
-  ]
+  ],
+  "workers_dev": false,
+  "preview_urls": false
 }
