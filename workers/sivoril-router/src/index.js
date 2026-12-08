@@ -4,13 +4,11 @@ const PRODUCTS = new Map([
   ["faro", "https://asios-faro.pages.dev"],
 ]);
 const HTML_PATHS = new Set([
-  "/index.html",
   "/support.html",
   "/feedback.html",
 ]);
 
 function upstreamPath(pathname) {
-  if (pathname === "/index.html") return "/";
   if (HTML_PATHS.has(pathname)) return pathname.slice(0, -5);
   return pathname;
 }
@@ -27,9 +25,9 @@ export default {
       return Response.redirect(target, 301);
     }
 
-    if (incomingUrl.hostname === "www.sivoril.com") {
+    if (incomingUrl.hostname === "www.sivoril.com" || incomingUrl.pathname === "/index.html") {
       const canonicalUrl = new URL("https://sivoril.com");
-      canonicalUrl.pathname = incomingUrl.pathname;
+      canonicalUrl.pathname = incomingUrl.pathname === "/index.html" ? "/" : incomingUrl.pathname;
       canonicalUrl.search = incomingUrl.search;
       return Response.redirect(canonicalUrl, 308);
     }
