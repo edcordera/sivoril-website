@@ -1,0 +1,79 @@
+/* Proposed Sivoril primitives. Import once; map to existing framework. */
+:root {
+  --sv-brand-purple: #440EAD;
+  --sv-brand-purple-deep: #2E087D;
+  --sv-brand-violet: #5050C5;
+  --sv-brand-electric-blue: #4389EF;
+  --sv-brand-lavender: #C3B5FF;
+  --sv-surface-dark: #0D0B15;
+  --sv-surface-dark-raised: #171320;
+  --sv-surface-light: #F7F6FA;
+  --sv-surface-white: #FFFFFF;
+  --sv-text-on-dark: #F7F6FA;
+  --sv-text-muted-on-dark: #BDB8CA;
+  --sv-text-on-light: #171320;
+  --sv-text-muted-on-light: #5D586D;
+  --sv-border-dark: #373144;
+  --sv-border-light: #DCD8E5;
+  --sv-focus-on-dark: #C3B5FF;
+  --sv-focus-on-light: #440EAD;
+  --sv-font-display: Geist, Inter, Arial, sans-serif;
+  --sv-font-body: Geist, Inter, Arial, sans-serif;
+  --sv-font-wordmark: Satoshi, Geist, Inter, Arial, sans-serif;
+  --sv-font-mono: Geist Mono, ui-monospace, monospace;
+  --sv-tracking-display: -0.045em;
+  --sv-tracking-body: -0.01em;
+  --sv-tracking-label: 0.12em;
+  --sv-tracking-wordmark: -0.045em;
+  --sv-type-hero-size: clamp(3rem, 6.5vw, 6.5rem);
+  --sv-type-hero-line-height: 1.02;
+  --sv-type-hero-weight: 500;
+  --sv-type-h2-size: clamp(2rem, 4vw, 4rem);
+  --sv-type-h2-line-height: 1.1;
+  --sv-type-h2-weight: 500;
+  --sv-type-h3-size: clamp(1.5rem, 2.5vw, 2rem);
+  --sv-type-h3-line-height: 1.2;
+  --sv-type-h3-weight: 500;
+  --sv-type-lead-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  --sv-type-lead-line-height: 1.5;
+  --sv-type-body-size: 1rem;
+  --sv-type-body-line-height: 1.65;
+  --sv-type-small-size: 0.875rem;
+  --sv-type-small-line-height: 1.5;
+  --sv-type-label-size: 0.75rem;
+  --sv-type-label-line-height: 1.4;
+  --sv-space-4: 4px;
+  --sv-space-8: 8px;
+  --sv-space-12: 12px;
+  --sv-space-16: 16px;
+  --sv-space-24: 24px;
+  --sv-space-32: 32px;
+  --sv-space-48: 48px;
+  --sv-space-64: 64px;
+  --sv-space-80: 80px;
+  --sv-space-96: 96px;
+  --sv-space-128: 128px;
+  --sv-space-160: 160px;
+  --sv-radius-none: 0px;
+  --sv-radius-small: 4px;
+  --sv-radius-medium: 8px;
+  --sv-radius-large: 12px;
+  --sv-content-max: 1280px;
+  --sv-gutter: 24px;
+  --sv-page-margin: 64px;
+  --sv-section-space: 128px;
+  --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sv-motion-fast: 160ms;
+  --sv-motion-normal: 260ms;
+  --sv-motion-reveal: 600ms;
+  --sv-bg: var(--sv-surface-light);
+  --sv-fg: var(--sv-text-on-light);
+  --sv-muted: var(--sv-text-muted-on-light);
+  --sv-border: var(--sv-border-light);
+  --sv-focus: var(--sv-focus-on-light);
+}
+[data-surface="dark"] { --sv-bg: var(--sv-surface-dark); --sv-fg: var(--sv-text-on-dark); --sv-muted: var(--sv-text-muted-on-dark); --sv-border: var(--sv-border-dark); --sv-focus: var(--sv-focus-on-dark); }
+@media(max-width:1023px){ :root { --sv-page-margin:32px; --sv-section-space:96px; } }
+@media(max-width:767px){ :root { --sv-page-margin:24px; --sv-gutter:16px; --sv-section-space:64px; } }
+:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 4px; }
+@media(prefers-reduced-motion:reduce){ :root { --sv-motion-fast:0ms; --sv-motion-normal:0ms; --sv-motion-reveal:0ms; } }
